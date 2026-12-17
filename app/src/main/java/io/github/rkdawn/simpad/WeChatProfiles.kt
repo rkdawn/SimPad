@@ -37,10 +37,13 @@ internal object WeChatProfiles {
     )
     // The selected tablet graph, login initializer and button ID match in the two Play builds.
     private val play3202 = play3200.copy(id = "play-8.0.80-3202")
+    // The selected tablet graph, login initializer and button ID match in the 3204 Play build.
+    private val play3204 = play3200.copy(id = "play-8.0.80-3204")
     fun forVersion(version: WeChatHostVersion?): WeChatVersionProfile? = when {
         version?.code == 3183L && version.name == "8.0.79" -> play3183
         version?.code == 3200L && version.name == "8.0.80" -> play3200
         version?.code == 3202L && version.name == "8.0.80" -> play3202
+        version?.code == 3204L && version.name == "8.0.80" -> play3204
         else -> null
     }
 }

@@ -46,8 +46,22 @@ class WeChatPlay3200Test {
         assertEquals(expected, plan.methods); assertEquals(cache, plan.cacheField); assertEquals("tablet", plan.hookTarget)
         rejects { select(changed("login") { it.copy(invokes = emptyList()) }, newer) }
     }
-    @Test fun onlyExactPlay3200And3202ProfilesEnableHistoryLogin() {
-        for (code in listOf(3200L, 3202L)) {
+    @Test fun play3204SelectsTheSameValidatedGraphWithItsOwnProfile() {
+        val newer = WeChatHostVersion(3204, "8.0.80")
+        val profile = requireNotNull(WeChatProfiles.forVersion(newer))
+        assertEquals("play-8.0.80-3204", profile.id)
+        // The 3204 decision, wrapper, login initializer and model gate were exported from its own APK
+        // and match the 3200 evidence field by field, so the same facts select the same graph.
+        val plan = select(v = newer)
+        assertEquals(expected, plan.methods); assertEquals(cache, plan.cacheField); assertEquals("tablet", plan.hookTarget)
+        assertEquals(profile.modelGate, "Lcom/tencent/mm/ui/n9;->a()Z")
+        assertEquals(profile.modelCache, "Loq/d0;->m:Ljava/lang/Boolean;")
+        rejects { select(changed("login") { it.copy(invokes = emptyList()) }, newer) }
+        rejects { select(v = WeChatHostVersion(3204, "8.0.81")) }
+        assertNull(WeChatProfiles.forVersion(WeChatHostVersion(3203, "8.0.80")))
+    }
+    @Test fun onlyExactPlay3200And3202And3204ProfilesEnableHistoryLogin() {
+        for (code in listOf(3200L, 3202L, 3204L)) {
             val history = requireNotNull(WeChatProfiles.forVersion(WeChatHostVersion(code, "8.0.80"))?.history)
             assertEquals("Lcom/tencent/mm/plugin/account/ui/LoginHistoryUI;->initView()V", history.initializer)
             assertEquals(0x7f0a4363, history.buttonId)

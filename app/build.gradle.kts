@@ -20,9 +20,9 @@ android {
 
         targetSdk = 36
 
-        versionCode = 5
+        versionCode = 6
 
-        versionName = "1.20"
+        versionName = "1.30"
 
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
 
